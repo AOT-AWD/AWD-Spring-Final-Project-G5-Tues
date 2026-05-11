@@ -1,0 +1,242 @@
+/* Your palette */
+body {
+  background: #F1FAEE;
+  color: #1D3557;
+}
+
+/* Headings */
+h1, h3 {
+  color: #1D3557;
+}
+
+/* Navbar */
+.samraify-navbar {
+  background: #457B9D !important;
+  padding: 0.85rem 0;
+}
+
+.samraify-navbar .navbar-brand {
+  color: #F1FAEE !important;
+  font-family: 'Poppins', sans-serif;
+  font-size: 1.45rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+
+.samraify-navbar .navbar-brand:hover {
+  color: #A8DADC !important;
+}
+
+.samraify-navbar .nav-link {
+  color: #F1FAEE !important;
+  padding-left: 1rem !important;
+  padding-right: 1rem !important;
+  font-family: 'Nunito', sans-serif;
+  font-weight: 700;
+}
+
+.samraify-navbar .nav-link:hover,
+.samraify-navbar .nav-link:focus {
+  color: #A8DADC !important;
+}
+
+/* Red mobile navbar button */
+.samraify-navbar .navbar-toggler {
+  background: #E63946 !important;
+  border-color: #E63946 !important;
+}
+
+.samraify-navbar .navbar-toggler:hover {
+  background: #cc303d !important;
+  border-color: #cc303d !important;
+}
+
+.samraify-navbar .navbar-toggler:focus {
+  box-shadow: none !important;
+}
+
+.samraify-navbar .navbar-toggler-icon {
+  background-image: url("data:image/svg+xml;charset=utf8,%3Csvg viewBox='0 0 30 30' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath stroke='rgba(241,250,238,1)' stroke-width='2' stroke-linecap='round' stroke-miterlimit='10' d='M4 7h22M4 15h22M4 23h22'/%3E%3C/svg%3E") !important;
+}
+
+
+.cart-badge {
+  top: -2px;
+  right: -10px;
+}
+
+/* Buttons */
+
+
+.navbar-toggler {
+  border-color: #F1FAEE !important; /* light border so you can see it */
+}
+
+.navbar-toggler-icon {
+  background-image: url("data:image/svg+xml;charset=utf8,%3Csvg viewBox='0 0 30 30' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath stroke='rgba(241,250,238, 1)' stroke-width='2' stroke-linecap='round' stroke-miterlimit='10' d='M4 7h22M4 15h22M4 23h22'/%3E%3C/svg%3E") !important;
+}
+
+/* columns */
+.col-3 p{
+font-family: 'Lato', sans-serif;
+font-size: 0.95rem;
+color: #555;
+}
+
+.col-3 h3{
+    font-family: 'Lato', sans-serif;
+    font-weight: 700;
+    color: #1a1a2e;
+}
+.col-3 img{
+    width: 100%;
+    height:250px;
+    object-fit:cover;
+    border-radius:12px 120px 0 0;
+}
+/* Footer */
+footer {
+  background: #1D3557 !important;
+  color: #F1FAEE;
+}
+
+footer h5 {
+  color: #A8DADC;
+  margin-bottom: 1rem;
+}
+
+footer p, footer small {
+  color: #F1FAEE;
+}
+
+footer a {
+  color: #A8DADC !important;
+  text-decoration: none;
+}
+
+footer a:hover {
+  color: #F1FAEE !important;
+  text-decoration: underline;
+}
+
+.social-links {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.social-links a {
+  font-size: 0.95rem;
+}
+
+.footer-divider {
+  border-color: rgba(255,255,255,0.15);
+  margin: 24px 0 16px;
+}
+
+/* Images */
+.fixed-imgs-2 {
+  max-width: 100%;
+  height: auto;
+  display: block;
+  object-fit: contain;
+}
+.fixed-img {
+  width:200;
+  height: 400px;
+  border-radius: 8px;
+}
+
+.image-1 {
+    height: 400px !important;
+    object-fit: contain;
+    
+}
+
+.image-2 {
+    height: 400px !important;
+    width: 400px
+}
+
+.image-3{
+    width:100% !important;
+    height: 100vh !important;
+    object-fit: cover;
+    object-position: center;
+}
+
+    
+
+/* Offer */
+
+h1 {
+    padding: 20px
+
+}
+
+.carousel-item img{
+    width: 100% !important;
+    height:500px !important;
+    object-fit: cover;
+    
+}
+
+.carousel-caption {
+    background-color: rgba(0,0,0,0);
+    padding:15px;
+    border-radius:10px
+}
+
+.carousel-caption h2{
+    font-family: Nunito;
+    font-weight:700;
+    color:white;
+    text-shadow:2px 2px 4px black;
+    font-size: 3rem
+}
+
+.carousel-caption p{
+    font-family: Nunito;
+    font-weight:700;
+    color:white;
+    text-shadow:2px 2px 4px black;
+    font-size: 1.5rem
+}
+
+.headerScroller {
+    color: black;
+    opacity: 1%
+   
+}
+
+
+
+
+/* Offer */
+
+
+
+h1 {
+    padding: 20px
+
+}
+
+h1{
+    text-align: center;
+    font-family: 'Poppins', sans-serif;
+
+}
+/* Clean White */
+.offer-section{
+  background-color: whitesmoke;
+  padding: 20px;
+  text-align: center;
+}
+
+body{
+  font-family: 'Nunito', sans-serif;
+  font-weight: bold;
+}
+ 
+ 
+ 

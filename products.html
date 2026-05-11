@@ -1,0 +1,544 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Products – Samraify</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --navy:  #1D3557;
+      --steel: #457B9D;
+      --mist:  #A8DADC;
+      --cream: #F1FAEE;
+      --red:  #E63946;
+    }
+
+    * { box-sizing: border-box; }
+    body { background: var(--cream); color: var(--navy); font-family: 'Poppins', sans-serif;}
+
+    /* ── Navbar ── */
+  .samraify-navbar {
+  background: #457B9D !important;
+  padding: 0.85rem 0;
+}
+
+.samraify-navbar .navbar-brand {
+  color: #F1FAEE !important;
+  font-family: 'Poppins', sans-serif;
+  font-size: 1.45rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+
+.samraify-navbar .navbar-brand:hover {
+  color: #A8DADC !important;
+}
+
+.samraify-navbar .nav-link {
+  color: #F1FAEE !important;
+  padding-left: 1rem !important;
+  padding-right: 1rem !important;
+}
+.samraify-navbar .nav-link:hover {
+  color: #A8DADC !important;
+}
+
+.samraify-navbar .navbar-toggler {
+  border-color: #F1FAEE !important;
+}
+
+.samraify-navbar .navbar-toggler:focus {
+  box-shadow: none !important;
+}
+
+.samraify-navbar .navbar-toggler-icon {
+  background-image: url("data:image/svg+xml;charset=utf8,%3Csvg viewBox='0 0 30 30' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath stroke='rgba(241,250,238,1)' stroke-width='2' stroke-linecap='round' stroke-miterlimit='10' d='M4 7h22M4 15h22M4 23h22'/%3E%3C/svg%3E") !important;
+}
+
+.cart-badge {
+  top: -2px;
+  right: -10px;
+}
+body{
+  font-family: 'Nunito', sans-serif;
+  font-weight: bold;
+}
+
+button,
+.btn-primary {
+  background: #E63946 !important;
+  color: #F1FAEE !important;
+  border: none !important;
+  display: inline-block;
+}
+
+.btn-primary:hover {
+  background: #cc303d !important;
+}
+
+.navbar-toggler {
+  border-color: #F1FAEE !important; /* light border so you can see it */
+}
+
+    /* ── Header ── */
+    header {
+      background: var(--navy);
+      padding: 70px 0 50px;
+      text-align: center;
+      color: var(--cream);
+      position: relative;
+      overflow: hidden;
+    }
+    header::before {
+      content: '';
+      position: absolute; inset: 0;
+      background: radial-gradient(ellipse at 60% 40%, rgba(69,123,157,.5) 0%, transparent 65%);
+    }
+    header .container { position: relative; z-index: 1; }
+    header h1 { font-size: 2.8rem; font-weight: 700; margin-bottom: .4rem; }
+    header p  { font-size: 1.1rem; opacity: .85; margin-bottom: 1.4rem; }
+
+    /* ── Alert ── */
+    .alert-banner { border-radius: 0; margin-bottom: 0; }
+
+    /* ── Search Bar ── */
+    .search-section {
+      background: white;
+      padding: 26px 0;
+      border-bottom: 1px solid rgba(0,0,0,.08);
+      box-shadow: 0 2px 10px rgba(0,0,0,.07);
+    }
+    .search-section .input-group { max-width: 580px; margin: 0 auto; }
+    .search-section .form-control {
+      border: 2px solid #dde4ec;
+      border-right: none;
+      border-radius: 8px 0 0 8px;
+      padding: 10px 16px;
+      font-size: .95rem;
+      color: var(--navy);
+      font-family: 'Poppins', sans-serif;
+    }
+    .search-section .form-control:focus { border-color: var(--steel); box-shadow: none; }
+    .btn-search {
+      background: var(--red) !important;
+      color: white !important;
+      border: none !important;
+      border-radius: 0 8px 8px 0 !important;
+      padding: 10px 22px;
+      font-weight: 600;
+      font-size: .95rem;
+      font-family: 'Poppins', sans-serif;
+    }
+    .btn-search:hover { background: #cc303d !important; }
+
+    /* ── Section Title ── */
+    .section-title {
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--navy);
+      border-left: 4px solid var(--red);
+      padding-left: 12px;
+      margin-bottom: 22px;
+    }
+
+    /* ── Search Results ── */
+    #searchResultsSection { display: none; }
+
+    /* ── Product Cards ── */
+    .product-card {
+      border: none;
+      border-radius: 10px;
+      box-shadow: 0 2px 12px rgba(0,0,0,.08);
+      transition: transform .22s, box-shadow .22s;
+      overflow: hidden;
+      height: 100%;
+    }
+    .product-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 10px 30px rgba(29,53,87,.16);
+    }
+    .card-img-wrapper { position: relative; background: #f8fafc; }
+    .product-card .card-img-top {
+      height: 190px;
+      object-fit: contain;
+      padding: 14px;
+      width: 100%;
+    }
+    .discount-badge {
+      position: absolute; top: 10px; left: 10px;
+      background: var(--red); color: white;
+      font-size: .7rem; font-weight: 700;
+      border-radius: 5px; padding: 3px 8px; z-index: 2;
+    }
+    .product-card .card-body {
+      padding: 14px;
+      display: flex; flex-direction: column;
+      background: white;
+    }
+    .badge-cat {
+      display: inline-block;
+      background: rgba(69,123,157,.12);
+      color: var(--steel);
+      font-size: .68rem; font-weight: 600;
+      border-radius: 4px; padding: 2px 8px;
+      margin-bottom: 7px; text-transform: capitalize;
+    }
+    .card-title {
+      color: var(--navy);
+      font-weight: 700; font-size: .92rem;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+      margin-bottom: 5px;
+      line-height: 1.35;
+    }
+    .card-desc {
+      font-size: .79rem; color: #666;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+      flex-grow: 1;
+      margin-bottom: 10px;
+    }
+    .product-price { color: var(--red); font-weight: 700; font-size: 1rem; margin-bottom: 3px; }
+    .product-price .orig { font-size: .74rem; color: #bbb; font-weight: 400; text-decoration: line-through; margin-left: 6px; }
+    .product-rating { font-size: .79rem; color: var(--steel); margin-bottom: 10px; }
+    .stars { color: #f4a825; }
+
+    .btn-add {
+      width: 100%;
+      background: var(--navy) !important;
+      color: white !important;
+      border: none !important;
+      border-radius: 6px;
+      font-size: .82rem; font-weight: 600;
+      padding: 8px;
+      transition: background .18s;
+      font-family: 'Poppins', sans-serif;
+      cursor: pointer;
+    }
+    .btn-add:hover { background: var(--steel) !important; }
+
+    /* ── Skeleton ── */
+    .skel-card { border-radius: 10px; overflow: hidden; box-shadow: 0 2px 12px rgba(0,0,0,.07); }
+    .skel-img  { height: 190px; background: linear-gradient(90deg,#e8ecf0 25%,#f3f5f7 50%,#e8ecf0 75%); background-size: 200%; animation: shimmer 1.4s infinite; }
+    .skel-body { background: white; padding: 14px; }
+    .skel-line { height: 11px; border-radius: 6px; background: linear-gradient(90deg,#e8ecf0 25%,#f3f5f7 50%,#e8ecf0 75%); background-size: 200%; animation: shimmer 1.4s infinite; margin-bottom: 9px; }
+    .skel-line.s60 { width: 60%; }
+    .skel-line.s80 { width: 80%; }
+    .skel-line.s40 { width: 40%; }
+    @keyframes shimmer { 0%{background-position:200% 0} 100%{background-position:-200% 0} }
+
+    /* ── Stats ── */
+    .stats-section { background: var(--steel); color: var(--cream); }
+    .stats-section h3 { color: var(--cream); font-size: 2rem; font-weight: 700; }
+    .stats-section p  { opacity: .9; font-size: .95rem; }
+
+    /* ── Footer ── */
+    footer { background: var(--navy) !important; color: var(--cream); }
+    footer h5 { color: var(--mist); margin-bottom: 1rem; }
+    footer p, footer small { color: var(--cream); }
+    footer a { color: var(--mist) !important; text-decoration: none; }
+    footer a:hover { color: var(--cream) !important; text-decoration: underline; }
+    .social-links { display: flex; flex-direction: column; gap: 8px; }
+    .social-links a { font-size: .95rem; }
+    .footer-divider { border-color: rgba(255,255,255,.15); margin: 24px 0 16px; }
+
+    .btn-danger { background: var(--red) !important; border: none !important; }
+    .btn-danger:hover { background: #cc303d !important; }
+
+    /* ── Toast ── */
+    #cartToast {
+      position: fixed; bottom: 28px; right: 28px;
+      background: var(--navy); color: white;
+      border-radius: 8px; padding: 14px 22px;
+      font-size: .88rem; font-weight: 600;
+      box-shadow: 0 4px 20px rgba(0,0,0,.25);
+      display: none; z-index: 9999;
+    }
+
+    /* ── No results ── */
+    #noSearchResults { display: none; text-align: center; padding: 40px 0; color: #888; }
+  </style>
+</head>
+<body>
+
+  <!-- Navbar -->
+<nav class="navbar navbar-expand-lg navbar-dark shadow samraify-navbar">
+  <div class="container">
+    <a class="navbar-brand" href="index.html">⚡Samraify</a>
+
+    <button
+      class="navbar-toggler"
+      type="button"
+      data-bs-toggle="collapse"
+      data-bs-target="#navbarNav"
+      aria-controls="navbarNav"
+      aria-expanded="false"
+      aria-label="Toggle navigation"
+    >
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <div class="collapse navbar-collapse" id="navbarNav">
+      <ul class="navbar-nav ms-auto">
+        <li class="nav-item">
+          <a class="nav-link" href="index.html">Home</a>
+        </li>
+
+        <li class="nav-item">
+          <a class="nav-link" href="about.html">About</a>
+        </li>
+
+        <li class="nav-item">
+          <a class="nav-link" href="products.html">Products</a>
+        </li>
+
+        <li class="nav-item">
+          <a class="nav-link position-relative" href="store.html">
+            🛒 Store
+            <span
+              class="cart-badge badge rounded-pill text-bg-danger position-absolute"
+              id="cartCount"
+            >0</span>
+          </a>
+        </li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+
+
+  <!-- Header -->
+  <header>
+    <div class="container">
+      <h1>Samraify Products</h1>
+      <p>Search premium products instantly</p>
+      <a class="btn btn-danger btn-lg" href="#search-bar">Start Shopping</a>
+    </div>
+  </header>
+
+  <!-- Alert -->
+  <div class="alert alert-info alert-dismissible fade show mb-0 rounded-0 text-center alert-banner" role="alert">
+    🎉 Free shipping on all orders over $50! Use code <strong>SAMRAIFY</strong> at checkout.
+    <button type="button" class="close" data-dismiss="alert" aria-label="Close">
+      <span aria-hidden="true">&times;</span>
+    </button>
+  </div>
+
+  <!-- Search Bar -->
+  <div class="search-section" id="search-bar">
+    <div class="container">
+      <div class="input-group">
+        <input id="searchInput" type="text" class="form-control"
+          placeholder="Search products… e.g. phone, bag, watch"
+          onkeydown="if(event.key==='Enter') searchProducts()">
+        <div class="input-group-append">
+          <button class="btn btn-search" onclick="searchProducts()">🔍 Search</button>
+        </div>
+      </div>
+      <p id="loadingText" class="text-center mt-3" style="display:none; color:#457B9D; font-weight:600;">
+        <span class="spinner-border spinner-border-sm mr-2" role="status"></span> Searching…
+      </p>
+    </div>
+  </div>
+
+  <!-- Search Results -->
+  <section class="container my-5" id="searchResultsSection">
+    <p class="section-title" id="searchResultsTitle">Search Results</p>
+    <div class="row" id="searchResultsGrid"></div>
+    <div id="noSearchResults">
+      <h5>😕 No results found</h5>
+      <p>Try a different keyword.</p>
+    </div>
+  </section>
+
+  <!-- All Products -->
+  <section class="container my-5">
+    <p class="section-title">All Products</p>
+
+    <!-- Skeleton loader -->
+    <div class="row" id="skeletonGrid">
+      <script>
+        for(var i=0;i<8;i++) document.write('<div class="col-md-3 col-sm-6 mb-4"><div class="skel-card"><div class="skel-img"></div><div class="skel-body"><div class="skel-line s60"></div><div class="skel-line s80"></div><div class="skel-line s40"></div></div></div></div>');
+      </script>
+    </div>
+
+    <div class="row" id="allProductsGrid"></div>
+  </section>
+
+  <!-- Stats -->
+  <section class="stats-section py-4">
+    <div class="container">
+      <div class="row text-center">
+        <div class="col-md-4 mb-3"><h3>200+</h3><p>Products Curated</p></div>
+        <div class="col-md-4 mb-3"><h3>1,500+</h3><p>Happy Customers</p></div>
+        <div class="col-md-4 mb-3"><h3>100%</h3><p>Satisfaction Guaranteed</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="py-5">
+    <div class="container">
+      <div class="row text-center text-md-left">
+        <div class="col-md-4 mb-4">
+          <h5>Contact</h5>
+          <p>📍 123 Broadway Ave, New York, NY 10001</p>
+          <p>📞 <a href="tel:9172297697">917-229-7697</a></p>
+          <p>✉️ <a href="mailto:samarabingo@gmail.com">samarabingo@gmail.com</a></p>
+          <p>🕐 Available 24 hours</p>
+        </div>
+        <div class="col-md-4 mb-4">
+          <h5>Newsletter</h5>
+          <p>Get new drops and deals straight to your inbox.</p>
+          <div class="input-group">
+            <input type="email" class="form-control" id="newsletterEmail" placeholder="your@email.com">
+            <div class="input-group-append">
+              <button class="btn btn-danger" onclick="subscribeNewsletter()">Subscribe</button>
+            </div>
+          </div>
+          <small id="newsletterMsg" class="mt-2 d-block"></small>
+        </div>
+        <div class="col-md-4 mb-4">
+          <h5>Follow Us</h5>
+          <div class="social-links">
+            <a href="#">📷 Instagram</a>
+            <a href="#">🎵 TikTok</a>
+            <a href="#">📘 Facebook</a>
+            <a href="#">📌 Pinterest</a>
+          </div>
+          <p class="mt-3 small">Tag us <strong>#Samraify</strong> for a chance to be featured!</p>
+        </div>
+      </div>
+      <hr class="footer-divider">
+      <p class="text-center mb-0 small">&copy; 2025 Samraify · All rights reserved</p>
+    </div>
+  </footer>
+
+  <!-- Cart Toast -->
+  <div id="cartToast">🛒 Added to cart!</div>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
+
+
+  <script>
+
+    /* ── Cart helpers ── */
+    function getCart()   { return JSON.parse(localStorage.getItem('cart')) || []; }
+    function saveCart(c) { localStorage.setItem('cart', JSON.stringify(c)); }
+    function updateCartCount() {
+      var el = document.getElementById('cartCount');
+      if (el) el.textContent = getCart().reduce(function(s,i){ return s+i.qty; }, 0);
+    }
+    function addToCart(p) {
+      var cart = getCart();
+      var idx  = cart.findIndex(function(i){ return i.id === p.id; });
+      if (idx >= 0) cart[idx].qty++;
+      else cart.push({ id: p.id, title: p.title, price: p.price, thumbnail: p.thumbnail, qty: 1 });
+      saveCart(cart);
+      updateCartCount();
+      var t = document.getElementById('cartToast');
+      t.style.display = 'block';
+      clearTimeout(t._t);
+      t._t = setTimeout(function(){ t.style.display='none'; }, 2200);
+    }
+
+    /* ── Stars ── */
+    function renderStars(r) {
+      var full = Math.floor(r);
+      return '<span class="stars">' + '★'.repeat(full) + '☆'.repeat(5-full) + '</span>';
+    }
+
+    /* ── Build card ── */
+    function buildCard(p) {
+      var disc = Math.round(p.discountPercentage || 0);
+      var orig = disc > 0 ? '<span class="orig">$' + (p.price/(1-disc/100)).toFixed(2) + '</span>' : '';
+      var badge = disc > 0 ? '<span class="discount-badge">-' + disc + '%</span>' : '';
+      var safeP = JSON.stringify(p).replace(/'/g, "&#39;").replace(/"/g, '&quot;');
+      return '<div class="col-md-3 col-sm-6 mb-4">'
+        + '<div class="card product-card">'
+        + '<div class="card-img-wrapper">' + badge
+        + '<img src="' + p.thumbnail + '" alt="' + p.title + '" class="card-img-top"></div>'
+        + '<div class="card-body">'
+        + '<span class="badge-cat">' + (p.category||'') + '</span>'
+        + '<h5 class="card-title">' + p.title + '</h5>'
+        + '<p class="card-desc">' + p.description + '</p>'
+        + '<p class="product-price">$' + p.price.toFixed(2) + ' ' + orig + '</p>'
+        + '<p class="product-rating">' + renderStars(p.rating) + ' ' + p.rating.toFixed(1) + '</p>'
+        + '<button class="btn-add" onclick=\'addToCart(' + safeP + ')\'>🛒 Add to Cart</button>'
+        + '</div></div></div>';
+    }
+
+    /* ── Load all products ── */
+    function loadAllProducts() {
+      fetch('https://dummyjson.com/products?limit=100')
+        .then(function(r){ return r.json(); })
+        .then(function(data) {
+          document.getElementById('skeletonGrid').style.display = 'none';
+          var grid = document.getElementById('allProductsGrid');
+          data.products.forEach(function(p){ grid.insertAdjacentHTML('beforeend', buildCard(p)); });
+        })
+        .catch(function() {
+          document.getElementById('skeletonGrid').innerHTML =
+            '<div class="col-12 text-center text-danger py-4">Could not load products. Please try again.</div>';
+        });
+    }
+
+    /* ── Search ── */
+    function searchProducts() {
+      var query   = document.getElementById('searchInput').value.trim();
+      if (!query) return;
+
+      var loading = document.getElementById('loadingText');
+      var section = document.getElementById('searchResultsSection');
+      var grid    = document.getElementById('searchResultsGrid');
+      var noRes   = document.getElementById('noSearchResults');
+      var title   = document.getElementById('searchResultsTitle');
+
+      loading.style.display = 'block';
+      section.style.display = 'block';
+      grid.innerHTML = '';
+      noRes.style.display = 'none';
+      section.scrollIntoView({ behavior: 'smooth', block: 'start' });
+
+      fetch('https://dummyjson.com/products/search?q=' + encodeURIComponent(query) + '&limit=30')
+        .then(function(r){ return r.json(); })
+        .then(function(data) {
+          loading.style.display = 'none';
+          title.textContent = 'Results for "' + query + '" — ' + data.products.length + ' found';
+          if (data.products.length === 0) { noRes.style.display = 'block'; return; }
+          data.products.forEach(function(p){ grid.insertAdjacentHTML('beforeend', buildCard(p)); });
+        })
+        .catch(function() {
+          loading.style.display = 'none';
+          grid.innerHTML = '<div class="col-12 text-center text-danger">Search failed. Please try again.</div>';
+        });
+    }
+
+    /* ── Newsletter ── */
+    function subscribeNewsletter() {
+      var emailEl = document.getElementById('newsletterEmail');
+      var msgEl   = document.getElementById('newsletterMsg');
+      var email   = emailEl.value.trim();
+      if (!email || email.indexOf('@') < 0) {
+        msgEl.textContent = 'Please enter a valid email.';
+        msgEl.style.color = '#E63946'; return;
+      }
+      msgEl.textContent = "You're subscribed! Thanks for joining.";
+      msgEl.style.color = '#A8DADC';
+      emailEl.value = '';
+    }
+
+    document.addEventListener('DOMContentLoaded', function() {
+      updateCartCount();
+      loadAllProducts();
+    });
+  </script>
+</body>
+</html>
